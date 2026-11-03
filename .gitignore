@@ -1,0 +1,7 @@
+.venv/
+renders/
+__pycache__/
+*.png
+*.mp4
+*.tflite
+data/raw/
