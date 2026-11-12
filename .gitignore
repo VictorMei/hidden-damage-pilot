@@ -6,3 +6,5 @@ __pycache__/
 *.tflite
 data/raw/
 .venv-tf/
+data/frames/
+runs/
