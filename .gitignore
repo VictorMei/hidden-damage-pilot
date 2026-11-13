@@ -10,3 +10,4 @@ data/frames/
 *.tflite
 *.log
 data/traj/
+!results/*.png
