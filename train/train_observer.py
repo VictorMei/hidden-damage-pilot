@@ -1,7 +1,9 @@
 """Train the observer: MobileNetV2 + [sin x5, cos x5] head on rendered frames.
 
-Smoke test (laptop):  python train/train_observer.py --max_train 1000 --max_val 200 --epochs 1
-Full run (RunPod):    python train/train_observer.py --epochs 40
+Resumable: checkpoints after every epoch and continues from the last one automatically.
+Smoke test:          python train/train_observer.py --max_train 1000 --max_val 200 --epochs 1 --out runs/smoke
+One-hour session:    python train/train_observer.py --epochs 40 --stop_after 6
+(Keep --epochs the same in every session: the learning-rate schedule depends on it.)
 """
 import argparse, glob, json, math, os, time
 import numpy as np
@@ -9,7 +11,8 @@ import tensorflow as tf
 
 p = argparse.ArgumentParser()
 p.add_argument("--data", default="data/frames")
-p.add_argument("--epochs", type=int, default=40)
+p.add_argument("--epochs", type=int, default=40, help="total epochs for the whole training run")
+p.add_argument("--stop_after", type=int, default=0, help="stop after this many epochs THIS session (0 = run to the end)")
 p.add_argument("--batch", type=int, default=64)
 p.add_argument("--lr", type=float, default=1e-3)
 p.add_argument("--alpha", type=float, default=1.0)
@@ -93,40 +96,56 @@ def build_model(batch_size=None):
 
 model = build_model()
 steps = math.ceil(len(Xtr) / args.batch) * args.epochs
-model.compile(optimizer=tf.keras.optimizers.Adam(tf.keras.optimizers.schedules.CosineDecay(args.lr, steps)),
-              loss="mse")
+model.compile(optimizer=tf.keras.optimizers.Adam(tf.keras.optimizers.schedules.CosineDecay(args.lr, steps), clipnorm=1.0), loss="mse")
 
+# ---------- checkpoint / resume ----------
+epoch_var = tf.Variable(0, dtype=tf.int64)          # how many epochs are finished
+ckpt = tf.train.Checkpoint(model=model, optimizer=model.optimizer, epoch=epoch_var)
+manager = tf.train.CheckpointManager(ckpt, os.path.join(args.out, "ckpt"), max_to_keep=2)
+if manager.latest_checkpoint:
+    ckpt.restore(manager.latest_checkpoint)
+    print(f"RESUMING from {manager.latest_checkpoint}: {int(epoch_var.numpy())} epochs already done")
+start_epoch = int(epoch_var.numpy())
+if start_epoch >= args.epochs:
+    raise SystemExit(f"training already finished ({start_epoch}/{args.epochs} epochs)")
+end_epoch = args.epochs if not args.stop_after else min(args.epochs, start_epoch + args.stop_after)
 
 # ---------- per-joint angle error on val after each epoch ----------
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
+HIST = os.path.join(args.out, "history.json")
 
 
 class AngleEval(tf.keras.callbacks.Callback):
     def __init__(self):
         super().__init__()
-        self.best, self.history = float("inf"), []
+        self.history = json.load(open(HIST)) if os.path.exists(HIST) else []
+        self.best = min((r["mean_mae_deg"] for r in self.history), default=float("inf"))
 
     def on_epoch_end(self, epoch, logs=None):
         pred = self.model.predict(val_ds, verbose=0)
         err = np.rad2deg(np.angle(np.exp(1j * (to_angles(pred) - Yva))))  # wrapped to [-180, 180]
         mae, std = np.abs(err).mean(0), err.std(0)
-        row = dict(epoch=epoch + 1, loss=float(logs["loss"]), val_mae_deg=mae.round(3).tolist(),
-                   val_std_deg=std.round(3).tolist(), mean_mae_deg=float(mae.mean()))
-        self.history.append(row)
-        print(f"\n  val error (deg)  " + "  ".join(f"{j}: {m:.2f}" for j, m in zip(JOINTS, mae))
-              + f"   | mean {mae.mean():.2f}")
+        self.history.append(dict(epoch=epoch + 1, loss=float(logs["loss"]), val_mae_deg=mae.round(3).tolist(),
+                                 val_std_deg=std.round(3).tolist(), mean_mae_deg=float(mae.mean())))
+        print(f"\n  epoch {epoch + 1}/{args.epochs}  val error (deg)  "
+              + "  ".join(f"{j}: {m:.2f}" for j, m in zip(JOINTS, mae)) + f"   | mean {mae.mean():.2f}")
         if mae.mean() < self.best:
             self.best = mae.mean()
             self.model.save_weights(os.path.join(args.out, "best.weights.h5"))
             print(f"  saved new best ({self.best:.2f} deg mean)")
-        json.dump(self.history, open(os.path.join(args.out, "history.json"), "w"), indent=2)
+        json.dump(self.history, open(HIST, "w"), indent=2)
+        epoch_var.assign(epoch + 1)
+        manager.save()                                   # checkpoint so the next session can resume
+        print(f"  checkpoint saved ({epoch + 1} epochs done)")
 
 
 json.dump(dict(vars(args), output_order="[sin x5, cos x5]", joints=JOINTS,
                input_range="[-1, 1] = pixels/127.5 - 1"),
           open(os.path.join(args.out, "config.json"), "w"), indent=2)
 
+print(f"this session: epochs {start_epoch + 1} to {end_epoch} of {args.epochs}")
 t0 = time.time()
 cb = AngleEval()
-model.fit(train_ds, validation_data=val_ds, epochs=args.epochs, callbacks=[cb], verbose=2)
-print(f"done in {(time.time() - t0) / 60:.1f} min, best mean val error {cb.best:.2f} deg -> {args.out}")
+model.fit(train_ds, epochs=end_epoch, initial_epoch=start_epoch, callbacks=[cb], verbose=2)
+print(f"session done in {(time.time() - t0) / 60:.1f} min. {end_epoch}/{args.epochs} epochs finished, "
+      f"best mean val error so far {cb.best:.2f} deg -> {args.out}")

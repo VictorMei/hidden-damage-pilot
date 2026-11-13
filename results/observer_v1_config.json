@@ -1,0 +1,23 @@
+{
+  "data": "data/frames",
+  "epochs": 40,
+  "stop_after": 6,
+  "batch": 64,
+  "lr": 0.001,
+  "alpha": 1.0,
+  "height": 192,
+  "width": 256,
+  "weights": "imagenet",
+  "max_train": 0,
+  "max_val": 0,
+  "out": "runs/observer_v1",
+  "output_order": "[sin x5, cos x5]",
+  "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "input_range": "[-1, 1] = pixels/127.5 - 1"
+}
