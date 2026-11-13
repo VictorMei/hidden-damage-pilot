@@ -9,3 +9,4 @@ data/frames/
 *.mp4
 *.tflite
 *.log
+data/traj/
