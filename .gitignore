@@ -1,10 +1,11 @@
 .venv/
-renders/
+.venv-tf/
 __pycache__/
+renders/
+runs/
+data/raw/
+data/frames/
 *.png
 *.mp4
 *.tflite
-data/raw/
-.venv-tf/
-data/frames/
-runs/
+*.log
