@@ -1,0 +1,13 @@
+paired healthy vs faulted replays, 1158 frames, 30-frame windows
+
+  faulted joint   delta | seen shift  gain frame std window std windows > delta/2 crosstalk
+  shoulder_lift    +1.0 |      +0.94  0.94      0.66       0.30             89.0%      0.19
+  shoulder_lift    +2.0 |      +2.00  1.00      0.75       0.42            100.0%      0.28
+  shoulder_lift    +4.0 |      +4.03  1.01      1.03       0.73            100.0%      0.76
+  elbow_flex       +1.0 |      +0.93  0.93      0.82       0.31             93.3%      0.33
+  elbow_flex       +2.0 |      +1.86  0.93      0.88       0.39             96.3%      0.24
+  elbow_flex       +4.0 |      +3.90  0.98      1.00       0.52            100.0%      0.13
+
+seen shift ~ delta and gain ~ 1.0 = the observer sees the true link angle;
+windows > delta/2 = how often a 1-s average would cross a delta/2 alarm threshold;
+crosstalk = largest mean shift on the OTHER joints (should be ~0)
