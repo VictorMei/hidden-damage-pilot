@@ -1,0 +1,18 @@
+reference: first frame of demo_eval.mp4; patch 120,365,105,45; 'camera moved' if the 1-s median shift > 1.5 px for 2 more s
+
+  video                              median px  max px low-score  moved % ms/frame
+  demo_eval.mp4                           0.02    0.05      0.0%     0.0%     1.97
+  demo_eval_j1_1.0.mp4                    0.02    0.05      0.0%     0.0%     1.94
+  demo_eval_j1_2.0.mp4                    0.02    0.04      0.0%     0.0%     1.94
+  demo_eval_j1_4.0.mp4                    0.02    0.04      0.0%     0.0%     1.96
+  demo_eval_j2_1.0.mp4                    0.02    0.05      0.0%     0.0%     1.96
+  demo_eval_j2_2.0.mp4                    0.02    0.05      0.0%     0.0%     1.94
+  demo_eval_j2_4.0.mp4                    0.02    0.05      0.0%     0.0%     1.93
+  demo_eval_fa_cam_rot05.mp4              4.57    5.71      0.0%    94.8%     1.94
+  demo_eval_fa_cam_rot10.mp4             10.24   10.29      0.0%    94.8%     1.94
+  demo_eval_fa_cam_shift5mm.mp4           2.51    2.55      0.0%    94.8%     1.94
+  demo_eval_fa_distractor.mp4             0.02    0.05      0.0%     0.0%     1.94
+  demo_eval_fa_light_bright.mp4           0.01    0.04      0.0%     0.0%     1.95
+  demo_eval_fa_light_dim.mp4              0.03    0.06      0.0%     0.0%     1.94
+  demo_eval_fa_light_vdim.mp4             0.04    0.08      0.0%     0.0%     1.93
+  demo_eval_fa_light_warm.mp4             0.02    0.05      0.0%     0.0%     1.94
