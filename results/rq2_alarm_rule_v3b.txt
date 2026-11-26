@@ -1,0 +1,80 @@
+
+=== alarm if the 1-s average stays beyond +/-1.0 deg for 0 more s ===
+  DETECTION (fault present from the start of each episode)
+    joint   delta | detected | delay per episode (s)
+    lift     +1.0 |  3 / 3   |  1.0   1.0   1.0
+    lift     +2.0 |  3 / 3   |  1.0   1.0   1.0
+    lift     +4.0 |  3 / 3   |  1.0   1.0   1.0
+    elbow    +1.0 |  3 / 3   |  1.0   4.7   1.8
+    elbow    +2.0 |  3 / 3   |  1.0   1.0   1.0
+    elbow    +4.0 |  3 / 3   |  1.0   1.0   1.0
+  FALSE ALARMS (healthy arm, nuisance change): % of time an alarm is on
+    variant          |   lift  elbow  either
+    cam_rot05        |   52.5   65.8    71.6
+    cam_rot10        |   76.8   82.6    87.5
+    cam_shift5mm     |   26.3   43.6    43.6
+    distractor       |    0.0    0.0     0.0
+    light_bright     |    2.1    4.7     6.7
+    light_dim        |    2.9    7.4    10.4
+    light_vdim       |    6.1   28.5    31.8
+    light_warm       |    2.8    6.0     8.8
+
+=== alarm if the 1-s average stays beyond +/-1.0 deg for 1 more s ===
+  DETECTION (fault present from the start of each episode)
+    joint   delta | detected | delay per episode (s)
+    lift     +1.0 |  3 / 3   |  2.0   5.0  10.8
+    lift     +2.0 |  3 / 3   |  2.0   2.0   2.0
+    lift     +4.0 |  3 / 3   |  2.0   2.0   2.0
+    elbow    +1.0 |  3 / 3   |  6.1   5.9   2.8
+    elbow    +2.0 |  3 / 3   |  2.0   2.0   2.0
+    elbow    +4.0 |  3 / 3   |  2.0   2.0   2.0
+  FALSE ALARMS (healthy arm, nuisance change): % of time an alarm is on
+    variant          |   lift  elbow  either
+    cam_rot05        |   33.7   50.7    52.7
+    cam_rot10        |   58.9   69.9    72.8
+    cam_shift5mm     |   16.8   32.9    32.9
+    distractor       |    0.0    0.0     0.0
+    light_bright     |    0.0    0.3     0.3
+    light_dim        |    0.3    0.6     0.9
+    light_vdim       |    0.7   16.5    17.2
+    light_warm       |    0.2    0.0     0.2
+
+=== alarm if the 1-s average stays beyond +/-1.0 deg for 2 more s ===
+  DETECTION (fault present from the start of each episode)
+    joint   delta | detected | delay per episode (s)
+    lift     +1.0 |  2 / 3   |  3.0  13.3  miss
+    lift     +2.0 |  3 / 3   |  3.0   3.0   3.0
+    lift     +4.0 |  3 / 3   |  3.0   3.0   3.0
+    elbow    +1.0 |  1 / 3   | miss  miss   3.8
+    elbow    +2.0 |  3 / 3   |  3.0   3.0   3.0
+    elbow    +4.0 |  3 / 3   |  3.0   3.0   3.0
+  FALSE ALARMS (healthy arm, nuisance change): % of time an alarm is on
+    variant          |   lift  elbow  either
+    cam_rot05        |   20.6   40.3    42.1
+    cam_rot10        |   46.5   62.0    64.2
+    cam_shift5mm     |   11.7   24.3    24.3
+    distractor       |    0.0    0.0     0.0
+    light_bright     |    0.0    0.0     0.0
+    light_dim        |    0.0    0.0     0.0
+    light_vdim       |    0.0    8.0     8.0
+    light_warm       |    0.0    0.0     0.0
+
+=== alarm if the 1-s average stays beyond +/-1.0 deg for 3 more s ===
+  DETECTION (fault present from the start of each episode)
+    joint   delta | detected | delay per episode (s)
+    lift     +1.0 |  1 / 3   |  4.0  miss  miss
+    lift     +2.0 |  3 / 3   |  4.0   4.0   4.0
+    lift     +4.0 |  3 / 3   |  4.0   4.0   4.0
+    elbow    +1.0 |  0 / 3   | miss  miss  miss
+    elbow    +2.0 |  3 / 3   |  4.0   4.0   4.0
+    elbow    +4.0 |  3 / 3   |  4.0   4.0   4.0
+  FALSE ALARMS (healthy arm, nuisance change): % of time an alarm is on
+    variant          |   lift  elbow  either
+    cam_rot05        |    9.9   30.4    32.2
+    cam_rot10        |   36.1   54.2    56.4
+    cam_shift5mm     |    7.3   16.5    16.5
+    distractor       |    0.0    0.0     0.0
+    light_bright     |    0.0    0.0     0.0
+    light_dim        |    0.0    0.0     0.0
+    light_vdim       |    0.0    2.8     2.8
+    light_warm       |    0.0    0.0     0.0
