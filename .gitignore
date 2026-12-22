@@ -10,4 +10,5 @@ data/frames/
 *.tflite
 *.log
 data/traj/
-!results/*.png
+!results/*.pngdata/joint_raw/
+data/joint/
