@@ -1,14 +1,15 @@
 {
   "env_id": "MuJoCoPickAndPlace-v1",
   "camera_type": "free",
-  "lookat": [0.039, -0.014, 0.118],
-  "azimuth": 90,
-  "elevation": -20,
-  "distance": 0.55,
+  "lookat": [0.192, 0.02, 0.125],
+  "azimuth": 60,
+  "elevation": -10,
+  "distance": 0.65,
   "fovy": 45.0,
   "render_width": 640,
   "render_height": 480,
   "joint_order": ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"],
   "units": "radians in code, degrees in reports",
-  "note": "Fixed observer camera for the Hidden Damage Pilot (Student B, week 1)."
+  "version": 2,
+  "note": "v2: re-chosen so the whole arm stays in view for 100% of the 10 PickAndPlace demo episodes (v1 kept it in view only 75.6%). Aimed at the arm's workspace centre. v1 is in observer_camera_v1.json."
 }

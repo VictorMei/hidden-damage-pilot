@@ -1,0 +1,9 @@
+{
+  "kin_cusum_threshold_m": 0.0017051363281476504,
+  "kin_cusum_baseline_mean_m": 0.00031756360436998096,
+  "kin_cusum_drift_m": 0.00011795530956265846,
+  "torque_ep_baseline_mean_nm": 2.446171,
+  "torque_ep_baseline_std_nm": 0.435919,
+  "torque_ep_3sigma_threshold_nm": 3.753928,
+  "total_per_step_kin_npz": 200
+}

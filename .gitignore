@@ -12,3 +12,8 @@ data/frames/
 data/traj/
 !results/*.pngdata/joint_raw/
 data/joint/
+data/demos/
+data/frames_v2/
+data/frames_v3/
+data/joint_raw/
+data/joint/

@@ -10,6 +10,7 @@ import numpy as np
 import tensorflow as tf
 
 p = argparse.ArgumentParser()
+p.add_argument("--init", default=None, help="start from these weights (fine-tuning), e.g. runs/observer_v2/best.weights.h5")
 p.add_argument("--data", default="data/frames")
 p.add_argument("--epochs", type=int, default=40, help="total epochs for the whole training run")
 p.add_argument("--stop_after", type=int, default=0, help="stop after this many epochs THIS session (0 = run to the end)")
@@ -105,6 +106,9 @@ manager = tf.train.CheckpointManager(ckpt, os.path.join(args.out, "ckpt"), max_t
 if manager.latest_checkpoint:
     ckpt.restore(manager.latest_checkpoint)
     print(f"RESUMING from {manager.latest_checkpoint}: {int(epoch_var.numpy())} epochs already done")
+elif args.init:
+    model.load_weights(args.init)
+    print(f"FINE-TUNING: starting from {args.init}")
 start_epoch = int(epoch_var.numpy())
 if start_epoch >= args.epochs:
     raise SystemExit(f"training already finished ({start_epoch}/{args.epochs} epochs)")

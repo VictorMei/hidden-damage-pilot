@@ -13,6 +13,10 @@ from PIL import Image
 import so101_nexus.mujoco  # noqa: F401  (registers the environments)
 
 p = argparse.ArgumentParser()
+
+p.add_argument("--demo_frac", type=float, default=0.5, help="fraction of poses sampled around real demo frames")
+p.add_argument("--demo_episodes", default="0-6", help="demo episodes to sample from (7-9 kept unseen for evaluation)")
+p.add_argument("--demo_noise_deg", type=float, default=8.0, help="random variation added to each demo pose")
 p.add_argument("--split", default="train", help="train / val / test (each gets its own seed)")
 p.add_argument("--n", type=int, default=2000, help="number of images to generate")
 p.add_argument("--shard", type=int, default=500, help="images per saved file")
@@ -90,9 +94,27 @@ def robot_penetrates():
     return False
 
 
+demo_q = None
+if args.demo_frac > 0:
+    import glob, pandas as pd
+    info_d = json.load(open("data/demos/pickandplace/meta/info.json"))
+    cols = info_d["features"]["observation.environment_state"]["names"]
+    Jd = [cols.index(f"joint_positions_{i}") for i in range(6)]
+    a_, b_ = (int(x) for x in args.demo_episodes.split("-"))
+    dfd = pd.concat(pd.read_parquet(f) for f in glob.glob("data/demos/pickandplace/data/**/*.parquet", recursive=True))
+    dfd = dfd[dfd.episode_index.between(a_, b_)]
+    demo_q = np.stack(dfd["observation.environment_state"].values)[:, Jd]
+    print(f"task-like poses: sampling around {len(demo_q)} demo frames (episodes {args.demo_episodes})")
+
+
 def sample_pose(max_tries=300):
     for _ in range(max_tries):
-        data.qpos[qadr] = rng.uniform(ranges[:, 0], ranges[:, 1])
+        if demo_q is not None and rng.random() < args.demo_frac:
+            q = demo_q[rng.integers(len(demo_q))] + np.deg2rad(rng.normal(0, args.demo_noise_deg, 6))
+            q = np.clip(q, ranges[:, 0], ranges[:, 1])
+        else:
+            q = rng.uniform(ranges[:, 0], ranges[:, 1])
+        data.qpos[qadr] = q
         mujoco.mj_forward(model, data)      # update positions and contacts, no physics
         if not robot_penetrates() and in_frame():
             return data.qpos[qadr[:5]].copy()

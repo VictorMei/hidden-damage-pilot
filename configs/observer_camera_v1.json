@@ -1,0 +1,14 @@
+{
+  "env_id": "MuJoCoPickAndPlace-v1",
+  "camera_type": "free",
+  "lookat": [0.039, -0.014, 0.118],
+  "azimuth": 90,
+  "elevation": -20,
+  "distance": 0.55,
+  "fovy": 45.0,
+  "render_width": 640,
+  "render_height": 480,
+  "joint_order": ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"],
+  "units": "radians in code, degrees in reports",
+  "note": "Fixed observer camera for the Hidden Damage Pilot (Student B, week 1)."
+}
